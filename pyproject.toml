@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "esp32-cli"
+version = "0.1.0"
+description = "A safe, high-level CLI for MicroPython devices"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mpremote>=1.23,<2",
+    "platformdirs>=4,<5",
+]
+
+[project.scripts]
+esp32 = "esp32_cli.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/esp32_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
