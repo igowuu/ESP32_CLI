@@ -10,6 +10,7 @@ def test_all_commands_parse() -> None:
         ["ls"],
         ["run", "/app/main.py"],
         ["reset"],
+        ["repl"],
     ):
         assert _parser().parse_args(arguments).command in {
             "status",
@@ -18,6 +19,7 @@ def test_all_commands_parse() -> None:
             "ls",
             "run",
             "reset",
+            "repl",
         }
 
 

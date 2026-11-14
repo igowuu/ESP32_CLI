@@ -103,7 +103,18 @@ class MpremoteDevice:
 
     def make_directory(self, path: str) -> None:
         """Creates a remote directory and its parents when needed."""
-        self._run("exec", f"import os\nos.makedirs({path!r})")
+        script = (
+            "import os\n"
+            f"path={path!r}\n"
+            "current=''\n"
+            "for part in path.strip('/').split('/'):\n"
+            " current += '/'+part\n"
+            " try:\n"
+            "  os.mkdir(current)\n"
+            " except OSError:\n"
+            "  if not (os.stat(current)[0] & 0x4000): raise\n"
+        )
+        self._run("exec", script)
 
     def copy_file(self, source: Path, destination: str) -> None:
         """Copies one local file to a remote path."""
@@ -120,6 +131,20 @@ class MpremoteDevice:
     def reset(self) -> None:
         """Performs a MicroPython soft reset."""
         self._run("soft-reset")
+
+    def repl(self) -> None:
+        """Delegates an interactive session to mpremote's standard REPL."""
+        command = [
+            *self._command(),
+            "connect",
+            f"port:{self._port}",
+            "repl",
+        ]
+        result = subprocess.run(command, check=False)
+        if result.returncode:
+            raise DeviceError(
+                f"mpremote REPL failed with exit status {result.returncode}"
+            )
 
     def status(self) -> DeviceStatus:
         """Reads reachability and available MicroPython identity information."""

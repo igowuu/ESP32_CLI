@@ -20,6 +20,7 @@ def _parser() -> argparse.ArgumentParser:
     for name, help_text in (
         ("status", "report device reachability and information"),
         ("reset", "perform a soft MicroPython reset"),
+        ("repl", "open an interactive MicroPython REPL"),
     ):
         command = subparsers.add_parser(name, help=help_text)
         command.add_argument("--port", default=argparse.SUPPRESS)
@@ -100,6 +101,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "reset":
             device.reset()
             print("Device reset.")
+        elif args.command == "repl":
+            device.repl()
         return 0
     except (ConfigurationError, DeploymentError, DeviceError, OSError) as error:
         print(f"Error: {error}", file=sys.stderr)

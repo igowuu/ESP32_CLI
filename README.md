@@ -26,6 +26,10 @@ exactly one usable device must be connected.
 * `esp32 ls` lists `/app` (or `esp32 ls /other/path`).
 * `esp32 run FILE` executes an existing remote Python file.
 * `esp32 reset` performs a soft MicroPython reset.
+* `esp32 repl` opens the standard interactive MicroPython REPL without
+  changing the device directory. Exit with `Ctrl-]` or `Ctrl-X`, as supported
+  by `mpremote`; `Ctrl-D` is passed through with standard MicroPython
+  behavior.
 
 ## Configuration
 
